@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gerenciador de tarefas em HTML, CSS e JavaScript puro, com salvamento no navegador.">
+  <title>Gerenciador de Tarefas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>✅ Gerenciador de Tarefas</h1>
+      <p>Organize seu dia: adicione, conclua e filtre suas tarefas. Elas ficam salvas neste navegador.</p>
+    </header>
+
+    <form id="form-tarefa" class="form-tarefa">
+      <label class="sr-only" for="nova-tarefa">Nova tarefa</label>
+      <input id="nova-tarefa" type="text" placeholder="O que você precisa fazer?" autocomplete="off" maxlength="120" required>
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filtros" role="group" aria-label="Filtrar tarefas">
+        <button type="button" class="filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-filtro="ativas" aria-pressed="false">Ativas</button>
+        <button type="button" class="filtro" data-filtro="concluidas" aria-pressed="false">Concluídas</button>
+      </div>
+      <button type="button" id="limpar-concluidas" class="limpar">Limpar concluídas</button>
+    </div>
+
+    <p id="contador" class="contador" aria-live="polite"></p>
+
+    <ul id="lista-tarefas" class="lista-tarefas"></ul>
+
+    <div id="estado-vazio" class="estado-vazio" hidden>
+      <p>🎉 Nenhuma tarefa por aqui.</p>
+      <p>Adicione a primeira tarefa no campo acima.</p>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
